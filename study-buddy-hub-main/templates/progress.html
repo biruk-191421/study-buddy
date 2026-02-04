@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Hero Section -->
+    <div class="gradient-hero rounded-3xl p-8 text-center mb-8">
+        <p class="text-xl md:text-2xl text-gray-900">
+            <span class="text-purple-600 font-medium">Track Your Progress</span>
+            <span class="font-medium"> and celebrate achievements</span>
+        </p>
+        <p class="mt-2 text-gray-600">
+            Monitor your study habits and see how far you've come.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Progress Overview -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    Study Progress Overview
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Weekly Goal</span>
+                                <span class="text-sm text-blue-600 font-bold">{{ "%.0f"|format(min(100, (user_stats.total_study_time / 60 / 20) * 100)) }}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-blue-500 to-indigo-500 h-3 rounded-full" style="width: {{ min(100, (user_stats.total_study_time / 60 / 20) * 100) }}%"></div>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-500">{{ "%.1f"|format(user_stats.total_study_time / 60) }}/20 hours completed</div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Monthly Goal</span>
+                                <span class="text-sm text-green-600 font-bold">{{ "%.0f"|format(min(100, (user_stats.total_study_time / 60 / 60) * 100)) }}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-green-500 to-teal-500 h-3 rounded-full" style="width: {{ min(100, (user_stats.total_study_time / 60 / 60) * 100) }}%"></div>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-500">{{ "%.1f"|format(user_stats.total_study_time / 60) }}/60 hours completed</div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Semester Goal</span>
+                                <span class="text-sm text-purple-600 font-bold">{{ "%.0f"|format(min(100, (user_stats.total_study_time / 60 / 300) * 100)) }}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full" style="width: {{ min(100, (user_stats.total_study_time / 60 / 300) * 100) }}%"></div>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-500">{{ "%.1f"|format(user_stats.total_study_time / 60) }}/300 hours completed</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Current Streak</span>
+                                <span class="text-sm text-yellow-600 font-bold">{{ user_stats.study_streak }} days</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                {% if user_stats.study_streak > 0 %}
+                                <div class="flex gap-1">
+                                    {% for i in range(min(user_stats.study_streak, 5)) %}
+                                    <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                                    {% endfor %}
+                                </div>
+                                {% if user_stats.study_streak > 5 %}
+                                <span class="text-xs text-gray-500">+{{ user_stats.study_streak - 5 }} more</span>
+                                {% endif %}
+                                {% else %}
+                                <span class="text-xs text-gray-500">Start studying to build your streak!</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-red-50 to-pink-50 border border-red-200 rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Focus Time</span>
+                                <span class="text-sm text-red-600 font-bold">{{ user_stats.productivity }}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-red-500 to-pink-500 h-3 rounded-full" style="width: {{ user_stats.productivity }}%"></div>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-500">{{ "%.1f"|format(user_stats.total_study_time / 60) }} hours focused</div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-200 rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Task Completion</span>
+                                <span class="text-sm text-indigo-600 font-bold">{{ user_stats.productivity }}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-indigo-500 to-blue-500 h-3 rounded-full" style="width: {{ user_stats.productivity }}%"></div>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-500">{{ user_stats.completed_tasks }}/{{ user_stats.total_tasks or user_stats.completed_tasks }} tasks completed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                    Study Trends
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900">Great Progress!</div>
+                                <div class="text-sm text-gray-600">You've increased your study time by 25% this week</div>
+                            </div>
+                        </div>
+                        <div class="text-green-600 font-bold">+25%</div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900">Task Master</div>
+                                <div class="text-sm text-gray-600">Completed 95% of your weekly tasks</div>
+                            </div>
+                        </div>
+                        <div class="text-blue-600 font-bold">95%</div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900">Time Well Spent</div>
+                                <div class="text-sm text-gray-600">Average focus time per session: 45 minutes</div>
+                            </div>
+                        </div>
+                        <div class="text-yellow-600 font-bold">45m</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                    Achievements
+                </h3>
+
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 p-3 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg">
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold">🏆</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-900">Century Club</div>
+                            <div class="text-sm text-gray-600">100 hours studied</div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div class="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold">🎯</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-900">Goal Crusher</div>
+                            <div class="text-sm text-gray-600">Complete 50 goals</div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div class="bg-gradient-to-r from-blue-400 to-indigo-500 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 rounded-lg">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-500 rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold">⚡</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-900">Speed Demon</div>
+                            <div class="text-sm text-gray-600">10 perfect Pomodoro sessions</div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div class="bg-gradient-to-r from-green-400 to-teal-500 h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-purple-500 to-pink-600 rounded-3xl p-6 text-white shadow-lg">
+                <h3 class="text-xl font-bold mb-4">Weekly Report</h3>
+                <p class="text-purple-100 mb-4">Get detailed insights about your study habits</p>
+                <button class="w-full bg-white text-purple-600 py-3 rounded-lg hover:bg-gray-50 font-semibold shadow-md transition-colors">
+                    Generate Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Progress page functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Generate Report button
+    const generateReportBtn = document.querySelector('button.w-full.bg-white.text-purple-600');
+    if (generateReportBtn) {
+        generateReportBtn.addEventListener('click', function() {
+            alert('Generating your weekly progress report... 📊\n\nThis will include:\n• Study time analysis\n• Goal completion rates\n• Focus session statistics\n• Achievement highlights\n\nReport will be ready in a few moments!');
+
+            // Simulate report generation
+            this.textContent = 'Generating...';
+            this.disabled = true;
+            setTimeout(() => {
+                this.textContent = 'Download Report';
+                this.className = 'w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 font-semibold shadow-md transition-colors';
+                alert('Your weekly report is ready! 📈\n\nKey highlights:\n• 75% weekly goal achieved\n• 12-day study streak\n• 23/25 tasks completed\n\nClick "Download Report" to get the full details!');
+            }, 3000);
+        });
+    }
+
+    // Achievement cards hover effects
+    const achievementCards = document.querySelectorAll('.flex.items-center.gap-3.p-3');
+    achievementCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+            this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.1)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '';
+        });
+    });
+
+    // Progress bars animation
+    const progressBars = document.querySelectorAll('.bg-gradient-to-r');
+    progressBars.forEach(bar => {
+        if (bar.style.width) {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.transition = 'width 1.5s ease-in-out';
+                bar.style.width = width;
+            }, 500);
+        }
+    });
+
+    // Trend cards click functionality
+    const trendCards = document.querySelectorAll('.flex.items-center.justify-between.p-4');
+    trendCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const title = this.querySelector('.font-semibold').textContent;
+            const description = this.querySelector('.text-sm.text-gray-600').textContent;
+            const value = this.querySelector('div:last-child').textContent;
+
+            alert(`${title}\n${description}\n\nCurrent: ${value}\n\nClick to see detailed analytics! 📊`);
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Hero Section -->
+    <div class="gradient-hero rounded-3xl p-8 text-center mb-8">
+        <p class="text-xl md:text-2xl text-gray-900">
+            <span class="text-green-600 font-medium">Stay Focused</span>
+            <span class="font-medium"> with the Pomodoro Technique</span>
+        </p>
+        <p class="mt-2 text-gray-600">
+            Work in focused bursts and take strategic breaks.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Timer Section -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 text-center">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2" id="session-type">Focus Session</h3>
+                    <p class="text-gray-600" id="session-description">25 minutes of focused work</p>
+                </div>
+
+                <div class="relative w-64 h-64 mx-auto mb-8">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="0" stroke-linecap="round" id="progress-circle"/>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-5xl font-extrabold text-gray-900 mb-2" id="timer">25:00</div>
+                            <div class="text-sm text-gray-500" id="time-remaining">25 minutes remaining</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4 mb-8">
+                    <button class="bg-green-600 text-white px-8 py-3 rounded-xl hover:bg-green-700 font-semibold shadow-lg transition-all duration-200" id="start-btn">
+                        <svg class="w-5 h-5 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+                        </svg>
+                        Start
+                    </button>
+                    <button class="bg-gray-600 text-white px-8 py-3 rounded-xl hover:bg-gray-700 font-semibold shadow-lg transition-all duration-200" id="pause-btn" disabled>
+                        <svg class="w-5 h-5 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        Pause
+                    </button>
+                    <button class="bg-red-600 text-white px-8 py-3 rounded-xl hover:bg-red-700 font-semibold shadow-lg transition-all duration-200" id="reset-btn">
+                        <svg class="w-5 h-5 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <button class="pomodoro-mode bg-green-100 text-green-800 px-4 py-2 rounded-lg font-semibold hover:bg-green-200 transition-colors" data-mode="pomodoro">
+                        Pomodoro
+                    </button>
+                    <button class="pomodoro-mode bg-blue-100 text-blue-800 px-4 py-2 rounded-lg font-semibold hover:bg-blue-200 transition-colors" data-mode="short-break">
+                        Short Break
+                    </button>
+                    <button class="pomodoro-mode bg-purple-100 text-purple-800 px-4 py-2 rounded-lg font-semibold hover:bg-purple-200 transition-colors" data-mode="long-break">
+                        Long Break
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-sm text-gray-500 mb-2">Completed Sessions Today</p>
+                    <div class="flex justify-center gap-2" id="session-dots">
+                        <!-- Session dots will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    Today's Stats
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Focus Sessions</span>
+                        <span class="font-semibold text-green-600">{{ user_stats.pomodoro_sessions|length }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Total Focus Time</span>
+                        <span class="font-semibold text-blue-600">{{ "%.0f"|format(user_stats.total_study_time) }}m</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">XP Earned</span>
+                        <span class="font-semibold text-purple-600">{{ user_stats.xp }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Current Streak</span>
+                        <span class="font-semibold text-yellow-600">{{ user_stats.study_streak }} days</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    Session Notes
+                </h3>
+
+                <div class="space-y-3" id="session-notes">
+                    {% if user_stats.pomodoro_sessions %}
+                        {% for session in user_stats.pomodoro_sessions|reverse %}
+                        <div class="p-3 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg">
+                            <div class="text-sm font-medium text-gray-900">Session {{ session.id }} - Completed</div>
+                            <div class="text-xs text-gray-600">
+                                {% if session.note %}{{ session.note }}{% else %}Pomodoro Session{% endif %} • {{ session.duration }} min
+                                {% if session.completed_at %}• {{ session.completed_at }}{% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-8 text-gray-500">
+                            <div class="text-4xl mb-2">🍅</div>
+                            <p>No sessions completed yet. Start your first Pomodoro session!</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <button class="w-full mt-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white py-2 rounded-lg hover:from-green-600 hover:to-emerald-700 font-semibold shadow-md transition-all duration-200">
+                    Add Note
+                </button>
+            </div>
+
+            <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-3xl p-6 text-white shadow-lg">
+                <h3 class="text-xl font-bold mb-4">Pomodoro Tips</h3>
+                <ul class="space-y-2 text-green-100 text-sm">
+                    <li>• Focus on one task per session</li>
+                    <li>• Take real breaks - stand up, stretch</li>
+                    <li>• After 4 sessions, take a longer break</li>
+                    <li>• Track what you accomplish</li>
+                    <li>• Adjust times to fit your rhythm</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Pomodoro Timer functionality
+document.addEventListener('DOMContentLoaded', function() {
+    let timeLeft = 25 * 60; // 25 minutes in seconds
+    let isRunning = false;
+    let isBreak = false;
+    let currentMode = 'pomodoro';
+    let completedSessions = 4;
+    let interval;
+    let sessionCount = 0;
+
+    const timerDisplay = document.getElementById('timer');
+    const timeRemaining = document.getElementById('time-remaining');
+    const sessionType = document.getElementById('session-type');
+    const sessionDescription = document.getElementById('session-description');
+    const progressCircle = document.getElementById('progress-circle');
+    const startBtn = document.getElementById('start-btn');
+    const pauseBtn = document.getElementById('pause-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const modeButtons = document.querySelectorAll('.pomodoro-mode');
+    const sessionDots = document.getElementById('session-dots');
+
+    // Timer modes
+    const modes = {
+        pomodoro: { time: 25 * 60, type: 'Focus Session', description: '25 minutes of focused work' },
+        'short-break': { time: 5 * 60, type: 'Short Break', description: '5 minutes of rest' },
+        'long-break': { time: 15 * 60, type: 'Long Break', description: '15 minutes of relaxation' }
+    };
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateDisplay() {
+        timerDisplay.textContent = formatTime(timeLeft);
+        timeRemaining.textContent = `${Math.floor(timeLeft / 60)} minutes remaining`;
+        
+        // Update progress circle
+        const totalTime = modes[currentMode].time;
+        const progress = ((totalTime - timeLeft) / totalTime) * 283; // 283 is the circumference
+        progressCircle.style.strokeDashoffset = progress;
+        
+        // Update colors based on mode
+        if (currentMode === 'pomodoro') {
+            progressCircle.style.stroke = '#10b981';
+            timerDisplay.className = 'text-5xl font-extrabold text-gray-900';
+        } else {
+            progressCircle.style.stroke = '#3b82f6';
+            timerDisplay.className = 'text-5xl font-extrabold text-blue-600';
+        }
+    }
+
+    function switchMode(mode) {
+        currentMode = mode;
+        timeLeft = modes[mode].time;
+        isBreak = mode !== 'pomodoro';
+        sessionType.textContent = modes[mode].type;
+        sessionDescription.textContent = modes[mode].description;
+        
+        // Update button styles
+        modeButtons.forEach(btn => {
+            if (btn.dataset.mode === mode) {
+                btn.classList.add('ring-2', 'ring-offset-2', 'ring-current');
+            } else {
+                btn.classList.remove('ring-2', 'ring-offset-2', 'ring-current');
+            }
+        });
+        
+        updateDisplay();
+    }
+
+    function updateSessionDots() {
+        sessionDots.innerHTML = '';
+        for (let i = 0; i < 4; i++) {
+            const dot = document.createElement('div');
+            dot.className = `w-3 h-3 rounded-full ${i < completedSessions ? 'bg-green-500' : 'bg-gray-300'}`;
+            sessionDots.appendChild(dot);
+        }
+    }
+
+    function addSessionNote(note = null) {
+        if (!note) {
+            note = prompt('What did you work on during this session?');
+        }
+        if (note) {
+            // Send to backend
+            fetch('/api/add_pomodoro_session', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    note: note,
+                    duration: 25,
+                    completed_at: new Date().toISOString()
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const noteDiv = document.createElement('div');
+                    noteDiv.className = 'p-3 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg';
+                    noteDiv.innerHTML = `
+                        <div class="text-sm font-medium text-gray-900">Session ${completedSessions + 1} - Completed</div>
+                        <div class="text-xs text-gray-600">${note} • 25 min</div>
+                    `;
+                    
+                    const notesContainer = document.getElementById('session-notes');
+                    notesContainer.insertBefore(noteDiv, notesContainer.firstChild);
+                    
+                    // Remove oldest note if more than 3
+                    if (notesContainer.children.length > 3) {
+                        notesContainer.removeChild(notesContainer.lastChild);
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Still add locally if backend fails
+                const noteDiv = document.createElement('div');
+                noteDiv.className = 'p-3 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg';
+                noteDiv.innerHTML = `
+                    <div class="text-sm font-medium text-gray-900">Session ${completedSessions + 1} - Completed</div>
+                    <div class="text-xs text-gray-600">${note} • 25 min</div>
+                `;
+                
+                const notesContainer = document.getElementById('session-notes');
+                notesContainer.insertBefore(noteDiv, notesContainer.firstChild);
+                
+                if (notesContainer.children.length > 3) {
+                    notesContainer.removeChild(notesContainer.lastChild);
+                }
+            });
+        }
+    }
+
+    // Event listeners
+    startBtn.addEventListener('click', () => {
+        if (!isRunning) {
+            isRunning = true;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            
+            interval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateDisplay();
+                } else {
+                    clearInterval(interval);
+                    isRunning = false;
+                    startBtn.disabled = false;
+                    pauseBtn.disabled = true;
+                    
+                    // Play notification sound (would need actual audio file)
+                    alert('Time\'s up! 🎉');
+                    
+                    if (currentMode === 'pomodoro') {
+                        sessionCount++;
+                        completedSessions++;
+                        updateSessionDots();
+                        
+                        // Add session note
+                        setTimeout(addSessionNote, 1000);
+                        
+                        // Auto-switch to break after 4 pomodoros
+                        if (sessionCount % 4 === 0) {
+                            switchMode('long-break');
+                        } else {
+                            switchMode('short-break');
+                        }
+                    } else {
+                        // Switch back to pomodoro after break
+                        switchMode('pomodoro');
+                    }
+                }
+            }, 1000);
+        }
+    });
+
+    pauseBtn.addEventListener('click', () => {
+        isRunning = false;
+        clearInterval(interval);
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+    });
+
+    resetBtn.addEventListener('click', () => {
+        isRunning = false;
+        clearInterval(interval);
+        timeLeft = modes[currentMode].time;
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+        updateDisplay();
+    });
+
+    modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (!isRunning) {
+                switchMode(btn.dataset.mode);
+            }
+        });
+    });
+
+    // Add Note button
+    const addNoteBtn = document.querySelector('button.w-full.mt-4.bg-gradient-to-r');
+    addNoteBtn.addEventListener('click', addSessionNote);
+
+    // Initialize
+    updateDisplay();
+    updateSessionDots();
+    switchMode('pomodoro'); // Set initial mode
+});
+</script>
+{% endblock %}

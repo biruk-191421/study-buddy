@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        destructive: '#ef4444',
+                        accent: '#f59e0b',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        gold: '#fbbf24',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-gradient {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500">
+    <header class="bg-white/10 backdrop-blur-md shadow-lg border-b border-white/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
+                        <span class="text-white font-bold text-lg">📚</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white drop-shadow-lg">Study Buddy Hub</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    {% if current_user.is_authenticated %}
+                        <span class="text-white/90 text-sm">Welcome, {{ current_user.username }}!</span>
+                        <a href="{{ url_for('logout') }}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                            Logout
+                        </a>
+                    {% endif %}
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="/" class="nav-link text-white/90 hover:text-white font-medium">Home</a>
+                        <a href="/profile" class="nav-link text-white/90 hover:text-white font-medium">Profile</a>
+                        <a href="/groups" class="nav-link text-white/90 hover:text-white font-medium">Groups</a>
+                        <a href="/calendar" class="nav-link text-white/90 hover:text-white font-medium">Calendar</a>
+                        <a href="/progress" class="nav-link text-white/90 hover:text-white font-medium">Progress</a>
+                        <a href="/goals" class="nav-link text-white/90 hover:text-white font-medium">Goals</a>
+                        <a href="/pomodoro" class="nav-link text-white/90 hover:text-white font-medium">Pomodoro</a>
+                        <a href="/gamification" class="nav-link text-white/90 hover:text-white font-medium">Gamification</a>
+                        <a href="/leaderboard" class="nav-link text-white/90 hover:text-white font-medium">Leaderboard</a>
+                    </nav>
+                    <div class="md:hidden">
+                        <button class="text-white" onclick="toggleMenu()">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <nav id="mobile-menu" class="md:hidden mt-4 hidden">
+                <div class="flex flex-col space-y-2">
+                    {% if current_user.is_authenticated %}
+                        <div class="text-white/90 text-sm py-2 border-b border-white/20 mb-2">
+                            Welcome, {{ current_user.username }}!
+                        </div>
+                    {% endif %}
+                    <a href="/" class="text-white/90 hover:text-white font-medium py-2">Home</a>
+                    <a href="/profile" class="text-white/90 hover:text-white font-medium py-2">Profile</a>
+                    <a href="/groups" class="text-white/90 hover:text-white font-medium py-2">Groups</a>
+                    <a href="/calendar" class="text-white/90 hover:text-white font-medium py-2">Calendar</a>
+                    <a href="/progress" class="text-white/90 hover:text-white font-medium py-2">Progress</a>
+                    <a href="/goals" class="text-white/90 hover:text-white font-medium py-2">Goals</a>
+                    <a href="/pomodoro" class="text-white/90 hover:text-white font-medium py-2">Pomodoro</a>
+                    <a href="/gamification" class="text-white/90 hover:text-white font-medium py-2">Gamification</a>
+                    <a href="/leaderboard" class="text-white/90 hover:text-white font-medium py-2">Leaderboard</a>
+                    {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('logout') }}" class="text-red-300 hover:text-red-200 font-medium py-2 mt-2 border-t border-white/20">Logout</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
+        {% block content %}{% endblock %}
+    </main>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

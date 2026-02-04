@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Hero Section -->
+    <div class="gradient-hero rounded-3xl p-8 text-center mb-8">
+        <p class="text-xl md:text-2xl text-gray-900">
+            <span class="text-red-600 font-medium">Set Your Goals</span>
+            <span class="font-medium"> and achieve them step by step</span>
+        </p>
+        <p class="mt-2 text-gray-600">
+            Break down your ambitions into achievable milestones.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Goals List -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Your Goals
+                    </h3>
+                    <button class="bg-gradient-to-r from-red-500 to-pink-600 text-white px-4 py-2 rounded-lg hover:from-red-600 hover:to-pink-700 font-semibold shadow-md">
+                        + New Goal
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    {% for goal in goals %}
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-4 hover:shadow-lg transition-all duration-300">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold">📚</span>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-900 text-lg">{{ goal.title }}</div>
+                                    <div class="text-sm text-gray-600">{{ goal.description }}</div>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-gradient-to-r from-blue-400 to-indigo-500 text-white text-xs rounded-full font-bold shadow-md">{{ goal.status }}</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Progress: {{ goal.progress }}%</span>
+                            <span>Due: {{ goal.due_date or 'No deadline' }}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-blue-400 to-indigo-500 h-3 rounded-full" style="width: {{ goal.progress }}%"></div>
+                        </div>
+                        <div class="mt-2 flex justify-between text-xs text-gray-500">
+                            <span>{{ goal.progress }}% achieved</span>
+                            <span>{{ 100 - goal.progress }}% remaining</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    {% if not goals %}
+                    <div class="text-center py-12 text-gray-500">
+                        <div class="text-6xl mb-4">🎯</div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">No goals yet</h3>
+                        <p class="text-gray-600 mb-4">Start your journey by setting your first study goal!</p>
+                        <button class="bg-gradient-to-r from-red-500 to-pink-600 text-white px-6 py-3 rounded-lg hover:from-red-600 hover:to-pink-700 font-semibold shadow-md">
+                            Create Your First Goal
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Recent Milestones
+                </h3>
+                <div class="space-y-3">
+                    {% if goals %}
+                    <!-- Dynamic milestones would go here based on goal progress -->
+                    <div class="text-center py-8 text-gray-500">
+                        <div class="text-4xl mb-2">📊</div>
+                        <p>Milestones will appear here as you make progress on your goals!</p>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-8 text-gray-500">
+                        <div class="text-4xl mb-2">📊</div>
+                        <p>No milestones yet. Create goals to track your progress!</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    Goal Statistics
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-600">{{ "%.0f"|format((user_stats.completed_goals / max(user_stats.completed_goals + (goals|length), 1)) * 100) }}%</div>
+                        <div class="text-sm text-gray-500">Goals Completed</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <div class="text-xl font-bold text-blue-600">{{ goals|length }}</div>
+                            <div class="text-xs text-gray-500">Active Goals</div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-purple-600">{{ user_stats.completed_goals }}</div>
+                            <div class="text-xs text-gray-500">Total Completed</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">This Week</span>
+                            <span class="font-semibold text-green-600">{{ user_stats.completed_goals }} completed</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">This Month</span>
+                            <span class="font-semibold text-blue-600">{{ user_stats.completed_goals }} completed</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">This Year</span>
+                            <span class="font-semibold text-purple-600">{{ user_stats.completed_goals }} completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-red-500 to-pink-600 rounded-3xl p-6 text-white shadow-lg">
+                <h3 class="text-xl font-bold mb-4">Create New Goal</h3>
+                <p class="text-red-100 mb-4">Set a new goal and start your journey!</p>
+                <button class="w-full bg-white text-red-600 py-3 rounded-lg hover:bg-gray-50 font-semibold shadow-md transition-colors">
+                    Set Goal
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Quick Actions
+                </h3>
+
+                <div class="space-y-2">
+                    <button class="w-full text-left p-3 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg hover:from-blue-100 hover:to-indigo-100 transition-colors">
+                        <div class="font-semibold text-gray-900">Add Milestone</div>
+                        <div class="text-sm text-gray-600">Break down a goal into steps</div>
+                    </button>
+
+                    <button class="w-full text-left p-3 bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 rounded-lg hover:from-green-100 hover:to-teal-100 transition-colors">
+                        <div class="font-semibold text-gray-900">Share Progress</div>
+                        <div class="text-sm text-gray-600">Share with study group</div>
+                    </button>
+
+                    <button class="w-full text-left p-3 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg hover:from-yellow-100 hover:to-orange-100 transition-colors">
+                        <div class="font-semibold text-gray-900">Edit Goals</div>
+                        <div class="text-sm text-gray-600">Modify existing goals</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Goals page functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // New Goal button
+    const newGoalBtn = document.querySelector('button.bg-gradient-to-r.from-red-500');
+    if (newGoalBtn) {
+        newGoalBtn.addEventListener('click', function() {
+            // Create modal for new goal
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-3xl p-6 max-w-md w-full mx-4 shadow-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-900">Create New Goal</h3>
+                        <button class="text-gray-400 hover:text-gray-600 text-2xl" onclick="this.closest('.fixed').remove()">&times;</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Goal Title</label>
+                            <input type="text" placeholder="e.g., Master Machine Learning" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                            <textarea placeholder="Describe your goal..." rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                                <option>Academic</option>
+                                <option>Skill Development</option>
+                                <option>Health & Fitness</option>
+                                <option>Career</option>
+                                <option>Personal</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Target Date</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Measurement</label>
+                            <input type="text" placeholder="e.g., Complete 20 courses" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-red-500 to-pink-600 text-white py-3 rounded-lg hover:from-red-600 hover:to-pink-700 font-semibold shadow-md transition-all duration-200">
+                            Create Goal
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Handle create goal button in modal
+            const createBtn = modal.querySelector('button.bg-gradient-to-r');
+            createBtn.addEventListener('click', function() {
+                const title = modal.querySelector('input[type="text"]').value;
+                const description = modal.querySelector('textarea').value;
+                const category = modal.querySelector('select').value;
+                const date = modal.querySelector('input[type="date"]').value;
+                const measurement = modal.querySelectorAll('input[type="text"]')[1].value;
+                
+                if (title.trim() && description.trim()) {
+                    // Send to backend
+                    fetch('/api/add_goal', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            title: title,
+                            description: description,
+                            category: category,
+                            due_date: date,
+                            measurement: measurement
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(`Goal "${title}" created successfully! 🎯\n\nCategory: ${category}\nTarget: ${measurement}\nDue Date: ${date || 'No deadline set'}\n\nYou've got this! Let's make it happen!`);
+                            modal.remove();
+                            // Optionally reload the page to show new goal
+                            location.reload();
+                        } else {
+                            alert('Error creating goal. Please try again.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error creating goal. Please try again.');
+                    });
+                } else {
+                    alert('Please fill in the goal title and description.');
+                }
+            });
+        });
+    }
+
+    // Set Goal button in sidebar
+    const setGoalBtn = document.querySelector('button.w-full.bg-white.text-red-600');
+    if (setGoalBtn) {
+        setGoalBtn.addEventListener('click', function() {
+            // Trigger the same modal as the main New Goal button
+            document.querySelector('button.bg-gradient-to-r.from-red-500').click();
+        });
+    }
+
+    // Goal cards hover effects
+    const goalCards = document.querySelectorAll('.bg-gradient-to-r.from-blue-50, .bg-gradient-to-r.from-green-50, .bg-gradient-to-r.from-yellow-50, .bg-gradient-to-r.from-purple-50');
+    goalCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-4px)';
+            this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.1)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '';
+        });
+    });
+
+    // Quick action buttons
+    const quickActionBtns = document.querySelectorAll('.w-full.text-left.p-3');
+    quickActionBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const action = this.querySelector('.font-semibold').textContent;
+            alert(`${action} feature coming soon! 🚀\n\nThis will help you better manage your goals.`);
+        });
+    });
+
+    // Milestone cards click functionality
+    const milestoneCards = document.querySelectorAll('.flex.items-center.gap-3.p-3.bg-gradient-to-r');
+    milestoneCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const title = this.querySelector('.font-semibold').textContent;
+            const details = this.querySelector('.text-sm.text-gray-600').textContent;
+            const xp = this.querySelector('div:last-child').textContent;
+            
+            alert(`${title}\n${details}\n\nReward: ${xp}\n\nGreat achievement! Keep up the momentum! 💪`);
+        });
+    });
+
+    // Progress bars animation
+    const progressBars = document.querySelectorAll('.bg-gradient-to-r.h-3.rounded-full');
+    progressBars.forEach(bar => {
+        if (bar.style.width) {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.transition = 'width 1.5s ease-in-out';
+                bar.style.width = width;
+            }, 300);
+        }
+    });
+});
+</script>
+{% endblock %}
